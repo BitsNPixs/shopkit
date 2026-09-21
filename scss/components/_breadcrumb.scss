@@ -33,12 +33,8 @@
 @use "../config" as *;
 @use "../base/mixins" as *;
 
-@layer sk.components {
-  .#{$prefix}-breadcrumb {
-    // ── Tier-3 tokens ──
-    --#{$prefix}-breadcrumb-sep: "/";
-  }
-
+@layer #{$prefix}.components {
+  .#{$prefix}-breadcrumb { --#{$prefix}-breadcrumb-sep: "/"; }   // Bootstrap .breadcrumb block — override the divider here
   .#{$prefix}-breadcrumb__list {
     display: flex;
     flex-wrap: wrap;
@@ -59,8 +55,7 @@
 
   // Separator sits before every item except the first.
   .#{$prefix}-breadcrumb__item + .#{$prefix}-breadcrumb__item::before {
-    content: var(--#{$prefix}-breadcrumb-sep);
-    margin-inline-end: var(--#{$prefix}-space-2);
+    content: var(--#{$prefix}-breadcrumb-sep, "/");    // the two gaps already space it symmetrically
     color: var(--#{$prefix}-color-text-subtle);
   }
 
@@ -78,7 +73,8 @@
   }
 
   // Current page — emphasised, non-interactive.
-  .#{$prefix}-breadcrumb__item[aria-current="page"] {
+  .#{$prefix}-breadcrumb__item[aria-current="page"],
+  .#{$prefix}-breadcrumb__item:has(> [aria-current="page"]) {
     color: var(--#{$prefix}-color-text);
     font-weight: var(--#{$prefix}-weight-medium);
   }
