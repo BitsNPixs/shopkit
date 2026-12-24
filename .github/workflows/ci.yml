@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            react/package-lock.json
+
+      - name: Install
+        run: |
+          npm ci
+          npm ci --prefix react
+
+      # build → lint (logical properties) → size budget (30 KB gzip) →
+      # React build → React↔CSS parity. Any failure fails the job.
+      - name: Verify
+        run: npm run verify
+
+      # dist/, docs/shopkit.min.css and react/dist are committed build outputs
+      # (the CDN and GitHub Pages serve them straight from the repo). Fail if a
+      # source change was committed without rebuilding them.
+      - name: Built files are committed and current
+        run: |
+          if ! git diff --exit-code -- dist docs/shopkit.min.css react/dist; then
+            echo "::error::Build outputs are stale. Run 'npm run verify' and commit the result."
+            exit 1
+          fi
+
+      - name: Packages pack cleanly
+        run: |
+          npm pack --dry-run
+          cd react && npm pack --dry-run
