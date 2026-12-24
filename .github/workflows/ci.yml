@@ -32,7 +32,7 @@ jobs:
           npm ci --prefix react
 
       # build → lint (logical properties) → size budget (30 KB gzip) →
-      # React build → React↔CSS parity. Any failure fails the job.
+      # React build → React tests → React↔CSS parity. Any failure fails the job.
       - name: Verify
         run: npm run verify
 

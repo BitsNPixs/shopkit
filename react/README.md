@@ -80,6 +80,19 @@ Behaviour worth knowing:
 
 ---
 
+## Tests
+
+```bash
+npm test          # type-checks src + tests, then runs the suite once (Vitest + Testing Library, jsdom)
+npm run test:watch
+```
+
+The suite in [`test/`](test/) pins the behaviour of the stateful components (Stepper typing and
+clamping, Tabs defaults / ids / keyboard / RTL, Pagination and Breadcrumb markup, Button `loading`,
+Modal labelling, Wishlist). It runs as part of the root `npm run verify`, and so in CI.
+
+---
+
 ## Conventions
 
 - `className` is always **merged last** — your classes win, and the layer is unlayered so
