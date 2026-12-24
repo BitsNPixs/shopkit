@@ -1,16 +1,16 @@
-# @shopkit/react
+# @bitsnpixs/shopkit-react
 
 The React parity layer for [ShopKit](../README.md). Thin, typed components that emit the
 **exact same `sk-` classes** as the CSS and read the **same design tokens** — so the CSS
 and the React API can't drift.
 
 ```bash
-npm install @shopkit/react react react-dom
+npm install @bitsnpixs/shopkit @bitsnpixs/shopkit-react react
 ```
 
 ```tsx
-import "shopkit/dist/shopkit.css";           // the styles (once, anywhere in your app)
-import { Button, Price, ProductCard, ProductCardBody, ProductCardTitle } from "@shopkit/react";
+import "@bitsnpixs/shopkit";                 // the styles (once, anywhere in your app)
+import { Button, Price, ProductCard, ProductCardBody, ProductCardTitle } from "@bitsnpixs/shopkit-react";
 
 <ProductCard variant="compact">
   <ProductCardBody>

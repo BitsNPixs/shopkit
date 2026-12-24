@@ -1,13 +1,13 @@
 // ═══════════════════════════════════════════════════════════════════════════
 //  ShopKit  —  the e-commerce design system you can copy-paste
 //  Entry point. Import this for the full library:
-//      @use "shopkit/scss/shopkit";
+//      @use "@bitsnpixs/shopkit/scss/shopkit";
 //  or compile it to dist/shopkit.css and link the CDN build.
 //
 //  To change build-time knobs (prefix, breakpoints, scales), configure the
 //  config module BEFORE loading this entry:
-//      @use "shopkit/scss/config" with ($prefix: "acme");
-//      @use "shopkit/scss/shopkit";
+//      @use "@bitsnpixs/shopkit/scss/config" with ($prefix: "acme");
+//      @use "@bitsnpixs/shopkit/scss/shopkit";
 // ═══════════════════════════════════════════════════════════════════════════
 
 @use "layers";     // 1 · declare @layer order (emits first)

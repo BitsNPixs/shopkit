@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════════════
-// @shopkit/react — the React parity layer.
+// @bitsnpixs/shopkit-react — the React parity layer.
 // Thin, typed components that emit the exact same `sk-` classes as ShopKit's CSS
 // and read the same design tokens. Import the compiled CSS once in your app
 // (from the shopkit package or the CDN), then use these components — all styling

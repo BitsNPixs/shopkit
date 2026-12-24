@@ -2,13 +2,13 @@
 
 **The e-commerce design system you can copy-paste.** HTML + CSS authored in SCSS,
 with token-driven **runtime theming**, first-class **dark mode**, and **multi-brand**
-support on a single page — no recompile. An optional React layer ([`@shopkit/react`](react/)) reuses
+support on a single page — no recompile. An optional React layer ([`@bitsnpixs/shopkit-react`](react/)) reuses
 the exact same tokens and class names.
 
 > **Status: Phases 1–8 complete.** Foundation, utilities, the full Core-UI + e-commerce
 > component set, the storefront layout sections, the formal variant/size/state API
 > ([`VARIANT-API.md`](VARIANT-API.md)), the token-driven motion system ([`MOTION.md`](MOTION.md)),
-> a drift-guarded **React parity layer** ([`@shopkit/react`](react/)), and a **docs site + floating
+> a drift-guarded **React parity layer** ([`@bitsnpixs/shopkit-react`](react/)), and a **docs site + floating
 > theme customizer** ([`docs/landing.html`](docs/landing.html)) all ship. Release infra (Phase 9) is
 > next. **Full plan & progress → [`PHASES.md`](PHASES.md).**
 
@@ -32,10 +32,15 @@ a typed React layer.
 ```
 
 ### SCSS (npm)
+```bash
+npm install @bitsnpixs/shopkit
+```
 ```scss
 // pull in the whole library …
-@use "shopkit/scss/shopkit";
+@use "@bitsnpixs/shopkit/scss/shopkit";
 ```
+
+Working on ShopKit itself:
 ```bash
 npm install    # dart-sass + stylelint (logical-properties guard)
 npm run build  # -> dist/shopkit.css + dist/shopkit.min.css (+ a copy in docs/ for the site)
@@ -212,7 +217,7 @@ shopkit/
     utilities/            spacing · display · flex · animation
     shopkit.scss          entry
   dist/                   compiled + minified CSS
-  react/                  @shopkit/react — typed parity layer
+  react/                  @bitsnpixs/shopkit-react — typed parity layer
   docs/                   landing.html · index.html (showcase) · customizer.js · demo.js
                           (+ shopkit.min.css, copied from dist/ by the build for GitHub Pages)
   scripts/                size.cjs (gzip budget) · parity.mjs (React↔CSS guard) · sync-docs.cjs
@@ -237,7 +242,7 @@ Tracked in detail (with checkboxes) in **[`PHASES.md`](PHASES.md)**.
 4. **Commerce flows & layout sections** ✅ navbar/mega-menu/drawer, hero, cart + order summary, checkout stepper, footer, announcement, menu (multiple variants each)
 5. **Variant system** ✅ formal variant/size/state API — [`VARIANT-API.md`](VARIANT-API.md) + `base/_variants.scss`
 6. **Motion system** ✅ token-driven transitions + `.sk-animate-*` utilities, reduced-motion first — [`MOTION.md`](MOTION.md)
-7. **React parity layer** ✅ [`@shopkit/react`](react/) — same classes + tokens, a `parity` guard proves no drift
+7. **React parity layer** ✅ [`@bitsnpixs/shopkit-react`](react/) — same classes + tokens, a `parity` guard proves no drift
 8. **Docs site + floating customizer** ✅ [landing page](docs/landing.html) + drop-in [`customizer.js`](docs/customizer.js) (persisted, copy-CSS)
 9. GitHub Pages + npm/jsDelivr + size CI + full storefront demo
 
