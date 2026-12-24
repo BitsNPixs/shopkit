@@ -143,7 +143,8 @@ Cascade layer order (later wins; all library CSS is layered so unlayered consume
 - [x] Core UI + e-commerce widgets (Button, Badge, Alert, Modal, Tabs, Accordion, Skeleton, forms;
       Price, Rating, Swatch, Stepper, Wishlist, ProductCard, Breadcrumb, Pagination); controlled +
       uncontrolled state where relevant. Verified by a server-render smoke test.
-- [x] `npm run verify` runs build · lint · size · react:build · parity end-to-end
+- [x] `npm run verify` runs build · lint · size · react:build · react:test · parity end-to-end
+- [x] Behaviour tests ([`react/test/`](react/test/)) — Vitest + Testing Library; run by `verify` and CI
 
 ### Phase 8 — Docs site + floating customizer ✅
 - [x] **Floating theme customizer** ([`docs/customizer.js`](docs/customizer.js)) — a self-injecting,
