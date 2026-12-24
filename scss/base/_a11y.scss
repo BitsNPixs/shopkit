@@ -7,7 +7,7 @@
 @use "../config" as *;
 @use "mixins" as *;
 
-@layer sk.base {
+@layer #{$prefix}.base {
   :where(a, button, input, select, textarea, summary,
          [tabindex]:not([tabindex="-1"])):focus-visible {
     @include focus-ring;

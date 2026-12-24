@@ -57,7 +57,7 @@
 @use "../config" as *;
 @use "../base/mixins" as *;
 
-@layer sk.components {
+@layer #{$prefix}.components {
   .#{$prefix}-cart {
     // ── Tier-3 tokens (defaults resolve to the semantic layer) ──
     --#{$prefix}-cart-width: min(28rem, 92vw);
@@ -82,7 +82,7 @@
 
     // Enter transition (open): fade + slide from the end edge.
     opacity: 0;
-    transform: translateX(var(--#{$prefix}-cart-from));
+    transform: translateX(calc(var(--#{$prefix}-cart-from) * var(--#{$prefix}-dir, 1)));
     transition: opacity var(--#{$prefix}-dur-base) var(--#{$prefix}-ease-out),
                 transform var(--#{$prefix}-dur-base) var(--#{$prefix}-ease-out),
                 overlay var(--#{$prefix}-dur-base) allow-discrete,
@@ -95,7 +95,7 @@
   @starting-style {
     .#{$prefix}-cart[open] {
       opacity: 0;
-      transform: translateX(var(--#{$prefix}-cart-from));
+      transform: translateX(calc(var(--#{$prefix}-cart-from) * var(--#{$prefix}-dir, 1)));
     }
   }
 

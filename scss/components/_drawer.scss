@@ -38,7 +38,7 @@
 @use "../config" as *;
 @use "../base/mixins" as *;
 
-@layer sk.components {
+@layer #{$prefix}.components {
   .#{$prefix}-drawer {
     // ── Tier-3 tokens (defaults resolve to the semantic layer) ──
     --#{$prefix}-drawer-width:  min(20rem, 80vw);
@@ -61,7 +61,7 @@
 
     // Enter transition (slide + fade). Exit runs in reverse automatically.
     opacity: 0;
-    transform: translateX(var(--#{$prefix}-drawer-from));
+    transform: translateX(calc(var(--#{$prefix}-drawer-from) * var(--#{$prefix}-dir, 1)));
     transition: transform var(--#{$prefix}-dur-base) var(--#{$prefix}-ease-out),
                 opacity var(--#{$prefix}-dur-base) var(--#{$prefix}-ease-out),
                 overlay var(--#{$prefix}-dur-base) allow-discrete,
@@ -74,7 +74,7 @@
   @starting-style {
     .#{$prefix}-drawer[open] {
       opacity: 0;
-      transform: translateX(var(--#{$prefix}-drawer-from));
+      transform: translateX(calc(var(--#{$prefix}-drawer-from) * var(--#{$prefix}-dir, 1)));
     }
   }
 
