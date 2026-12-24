@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "The e-commerce design system you can copy-paste. HTML + CSS (SCSS) with token-driven runtime theming, dark mode, and multi-brand.",
   "scripts": {
-    "build": "sass scss/shopkit.scss dist/shopkit.css --style=expanded --no-source-map && sass scss/shopkit.scss dist/shopkit.min.css --style=compressed --no-source-map",
+    "build": "sass scss/shopkit.scss dist/shopkit.css --style=expanded --no-source-map && sass scss/shopkit.scss dist/shopkit.min.css --style=compressed --no-source-map && node scripts/sync-docs.cjs",
     "watch": "sass --watch scss/shopkit.scss dist/shopkit.css",
     "lint": "stylelint \"scss/**/*.scss\"",
     "lint:fix": "stylelint \"scss/**/*.scss\" --fix",

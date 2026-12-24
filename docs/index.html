@@ -9,13 +9,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
-<!-- ShopKit library (compiled). In the standalone preview this is inlined. -->
-<link id="sk-css" rel="stylesheet" href="../dist/shopkit.css">
-<script>
-  if (window.location.hostname.includes('github.io')) {
-    document.getElementById('sk-css').href = 'https://cdn.jsdelivr.net/gh/BitsNPixs/shopkit@main/dist/shopkit.css';
-  }
-</script>
+<!-- ShopKit library (compiled). `npm run build` copies dist/shopkit.min.css next to
+     these pages, so the same relative path works from disk and from GitHub Pages. -->
+<link rel="stylesheet" href="shopkit.min.css">
+<!-- Applies the saved theme before first paint. data-ui="none": this page has its own
+     control deck, which drives the same persisted state through ShopKitCustomizer. -->
+<script src="customizer.js" data-ui="none"></script>
 
 <style>
 /* ═══════════════════════════════════════════════════════════════════════
@@ -263,7 +262,7 @@ mark.k { background: var(--sk-color-primary-soft); color: inherit; padding:0 .25
       <div class="ctl">
         <span class="ey">Mode</span>
         <div class="seg" id="seg-mode" role="group" aria-label="Colour mode">
-          <button data-v="light" aria-pressed="true">Light</button>
+          <button data-v="light" aria-pressed="false">Light</button>
           <button data-v="dark" aria-pressed="false">Dark</button>
           <button data-v="system" aria-pressed="false">System</button>
         </div>
@@ -272,7 +271,7 @@ mark.k { background: var(--sk-color-primary-soft); color: inherit; padding:0 .25
       <div class="ctl">
         <span class="ey">Brand</span>
         <div class="seg" id="seg-brand" role="group" aria-label="Brand">
-          <button data-v="aurora" aria-pressed="true">Aurora</button>
+          <button data-v="aurora" aria-pressed="false">Aurora</button>
           <button data-v="verde" aria-pressed="false">Verde</button>
           <button data-v="ember" aria-pressed="false">Ember</button>
         </div>
@@ -281,7 +280,7 @@ mark.k { background: var(--sk-color-primary-soft); color: inherit; padding:0 .25
       <div class="ctl">
         <span class="ey">Radius</span>
         <div class="range-row">
-          <input type="range" id="r-radius" min="0" max="26" step="1" value="10" aria-label="Global radius">
+          <input type="range" id="r-radius" min="0" max="24" step="1" value="10" aria-label="Global radius">
           <span class="range-val" id="v-radius">10px</span>
         </div>
       </div>
@@ -289,7 +288,7 @@ mark.k { background: var(--sk-color-primary-soft); color: inherit; padding:0 .25
       <div class="ctl">
         <span class="ey">Gutter</span>
         <div class="range-row">
-          <input type="range" id="r-gutter" min="8" max="40" step="1" value="24" aria-label="Layout gutter">
+          <input type="range" id="r-gutter" min="8" max="48" step="1" value="24" aria-label="Layout gutter">
           <span class="range-val" id="v-gutter">24px</span>
         </div>
       </div>
@@ -297,7 +296,7 @@ mark.k { background: var(--sk-color-primary-soft); color: inherit; padding:0 .25
       <div class="ctl">
         <span class="ey">Section</span>
         <div class="range-row">
-          <input type="range" id="r-section" min="32" max="128" step="2" value="72" aria-label="Section padding">
+          <input type="range" id="r-section" min="32" max="128" step="1" value="72" aria-label="Section padding">
           <span class="range-val" id="v-section">72px</span>
         </div>
       </div>
@@ -305,7 +304,7 @@ mark.k { background: var(--sk-color-primary-soft); color: inherit; padding:0 .25
       <div class="ctl">
         <span class="ey">Motion</span>
         <div class="seg" id="seg-motion" role="group" aria-label="Motion">
-          <button data-v="on" aria-pressed="true">On</button>
+          <button data-v="on" aria-pressed="false">On</button>
           <button data-v="off" aria-pressed="false">Off</button>
         </div>
       </div>
@@ -313,7 +312,7 @@ mark.k { background: var(--sk-color-primary-soft); color: inherit; padding:0 .25
       <div class="ctl">
         <span class="ey">Dir</span>
         <div class="seg" id="seg-dir" role="group" aria-label="Text direction">
-          <button data-v="ltr" aria-pressed="true">LTR</button>
+          <button data-v="ltr" aria-pressed="false">LTR</button>
           <button data-v="rtl" aria-pressed="false">RTL</button>
         </div>
       </div>
@@ -394,7 +393,7 @@ mark.k { background: var(--sk-color-primary-soft); color: inherit; padding:0 .25
               <span class="sk-badge sk-badge--sale">-25%</span>
             </div>
             <div class="sk-product-card__wishlist">
-              <button type="button" class="sk-wishlist" aria-pressed="true" aria-label="Remove from wishlist">
+              <button type="button" class="sk-wishlist" aria-pressed="true" aria-label="Add to wishlist">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 1 0-7.8 7.8l1.1 1L12 21l7.7-7.6 1.1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
               </button>
             </div>
@@ -930,7 +929,7 @@ mark.k { background: var(--sk-color-primary-soft); color: inherit; padding:0 .25
       <span class="ey">@layer sk.components</span>
     </div>
 
-    <nav aria-label="Breadcrumb">
+    <nav class="sk-breadcrumb" aria-label="Breadcrumb">
       <ol class="sk-breadcrumb__list">
         <li class="sk-breadcrumb__item"><a class="sk-breadcrumb__link" href="#main">Home</a></li>
         <li class="sk-breadcrumb__item"><a class="sk-breadcrumb__link" href="#main">Men</a></li>
@@ -1048,7 +1047,7 @@ mark.k { background: var(--sk-color-primary-soft); color: inherit; padding:0 .25
         <a class="sk-announcement__link" href="#main">Shop now</a>
         <button class="sk-announcement__close" type="button" aria-label="Dismiss">✕</button></div>
       <header class="sk-navbar">
-        <button class="sk-navbar__toggle" type="button" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+        <button class="sk-navbar__toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="demo-drawer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
         <a class="sk-navbar__brand" href="#main">ShopKit</a>
         <ul class="sk-navbar__nav">
           <li><a class="sk-navbar__link" href="#main" aria-current="page">New</a></li>
@@ -1062,6 +1061,81 @@ mark.k { background: var(--sk-color-primary-soft); color: inherit; padding:0 .25
           <button type="button" class="sk-navbar__cart" aria-label="Cart, 3 items" onclick="document.getElementById('demo-cart').showModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="sk-navbar__cart-count">3</span></button>
         </div>
       </header>
+    </div>
+
+    <p class="ey sk-mt-7 sk-mb-3">mega menu + mobile drawer</p>
+    <div style="position:relative">
+      <div class="sk-cluster">
+        <button type="button" class="sk-btn sk-btn--secondary" aria-haspopup="true" aria-expanded="false" aria-controls="demo-mega">Shop ▾</button>
+        <button type="button" class="sk-btn sk-btn--outline" aria-haspopup="dialog" aria-expanded="false" aria-controls="demo-drawer">Open nav drawer</button>
+        <span class="footnote">The navbar's menu button above opens the same drawer. Esc or an outside click closes either.</span>
+      </div>
+      <div class="sk-mega" id="demo-mega" hidden>
+        <div class="sk-mega__grid">
+          <div class="sk-mega__col">
+            <h3 class="sk-mega__heading">Women</h3>
+            <a class="sk-mega__link" href="#main">New in</a>
+            <a class="sk-mega__link" href="#main">Dresses</a>
+            <a class="sk-mega__link" href="#main">Knitwear</a>
+          </div>
+          <div class="sk-mega__col">
+            <h3 class="sk-mega__heading">Men</h3>
+            <a class="sk-mega__link" href="#main">New in</a>
+            <a class="sk-mega__link" href="#main">Shirts</a>
+            <a class="sk-mega__link" href="#main">Outerwear</a>
+          </div>
+          <div class="sk-mega__col">
+            <h3 class="sk-mega__heading">Home</h3>
+            <a class="sk-mega__link" href="#main">Lighting</a>
+            <a class="sk-mega__link" href="#main">Textiles</a>
+            <a class="sk-mega__link" href="#main">Kitchen</a>
+          </div>
+          <div class="sk-mega__col sk-mega__featured">
+            <h3 class="sk-mega__heading">Featured</h3>
+            <p>Summer edit — up to 30% off selected lines.</p>
+            <a class="sk-mega__link" href="#main">Shop the edit →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <dialog class="sk-drawer" id="demo-drawer" aria-labelledby="demo-drawer-title">
+      <div class="sk-drawer__header">
+        <h2 class="sk-drawer__title" id="demo-drawer-title">Menu</h2>
+        <button class="sk-drawer__close" type="button" aria-label="Close menu" data-close autofocus>✕</button>
+      </div>
+      <div class="sk-drawer__body">
+        <nav class="sk-drawer__nav" aria-label="Mobile">
+          <a href="#main">New in</a>
+          <a href="#main">Men</a>
+          <a href="#main">Women</a>
+          <a href="#main">Sale</a>
+        </nav>
+      </div>
+    </dialog>
+
+    <p class="ey sk-mt-7 sk-mb-3">facets — filter sidebar</p>
+    <div class="sk-grid">
+      <div class="sk-col-12 sk-col-md-4">
+        <div class="sk-facets">
+          <div class="sk-facet">
+            <h3 class="sk-facet__title">Brand <button class="sk-facets__clear" type="button">Clear</button></h3>
+            <ul class="sk-facet__list">
+              <li><label class="sk-check"><input class="sk-checkbox" type="checkbox" checked> Aurora <span class="sk-facet__count">128</span></label></li>
+              <li><label class="sk-check"><input class="sk-checkbox" type="checkbox"> Verde <span class="sk-facet__count">64</span></label></li>
+              <li><label class="sk-check"><input class="sk-checkbox" type="checkbox"> Ember <span class="sk-facet__count">31</span></label></li>
+            </ul>
+          </div>
+          <div class="sk-facet">
+            <h3 class="sk-facet__title">Size</h3>
+            <ul class="sk-facet__list">
+              <li><label class="sk-check"><input class="sk-checkbox" type="checkbox"> Small <span class="sk-facet__count">42</span></label></li>
+              <li><label class="sk-check"><input class="sk-checkbox" type="checkbox"> Medium <span class="sk-facet__count">57</span></label></li>
+              <li><label class="sk-check"><input class="sk-checkbox" type="checkbox" disabled> Large <span class="sk-facet__count">0</span></label></li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </div>
 
     <p class="ey sk-mt-7 sk-mb-3">hero — split</p>
@@ -1186,17 +1260,17 @@ mark.k { background: var(--sk-color-primary-soft); color: inherit; padding:0 .25
       <div class="sk-cluster sk-gap-3" style="align-items:center">
         <button type="button" class="sk-btn sk-btn--sm">Small</button>
         <input class="sk-input sk-input--sm" value="Small" style="max-inline-size:9rem">
-        <div class="sk-stepper sk-stepper--sm"><button type="button" class="sk-stepper__btn" aria-label="d">−</button><input class="sk-stepper__input" type="number" value="1" aria-label="q"><button type="button" class="sk-stepper__btn" aria-label="i">+</button></div>
+        <div class="sk-stepper sk-stepper--sm"><button type="button" class="sk-stepper__btn" aria-label="Decrease quantity">−</button><input class="sk-stepper__input" type="number" value="1" aria-label="Quantity"><button type="button" class="sk-stepper__btn" aria-label="Increase quantity">+</button></div>
       </div>
       <div class="sk-cluster sk-gap-3" style="align-items:center">
         <button type="button" class="sk-btn">Base</button>
         <input class="sk-input" value="Base" style="max-inline-size:9rem">
-        <div class="sk-stepper"><button type="button" class="sk-stepper__btn" aria-label="d">−</button><input class="sk-stepper__input" type="number" value="1" aria-label="q"><button type="button" class="sk-stepper__btn" aria-label="i">+</button></div>
+        <div class="sk-stepper"><button type="button" class="sk-stepper__btn" aria-label="Decrease quantity">−</button><input class="sk-stepper__input" type="number" value="1" aria-label="Quantity"><button type="button" class="sk-stepper__btn" aria-label="Increase quantity">+</button></div>
       </div>
       <div class="sk-cluster sk-gap-3" style="align-items:center">
         <button type="button" class="sk-btn sk-btn--lg">Large</button>
         <input class="sk-input sk-input--lg" value="Large" style="max-inline-size:9rem">
-        <div class="sk-stepper sk-stepper--lg"><button type="button" class="sk-stepper__btn" aria-label="d">−</button><input class="sk-stepper__input" type="number" value="1" aria-label="q"><button type="button" class="sk-stepper__btn" aria-label="i">+</button></div>
+        <div class="sk-stepper sk-stepper--lg"><button type="button" class="sk-stepper__btn" aria-label="Decrease quantity">−</button><input class="sk-stepper__input" type="number" value="1" aria-label="Quantity"><button type="button" class="sk-stepper__btn" aria-label="Increase quantity">+</button></div>
       </div>
     </div>
   </section>
@@ -1244,9 +1318,9 @@ mark.k { background: var(--sk-color-primary-soft); color: inherit; padding:0 .25
   </section>
 
   <footer class="sk-container sk-section sk-section--tight">
-    <p class="footnote">ShopKit Phase 1 — Foundation. Everything here is the compiled library plus a token-driven
-      demo page; the demo itself uses no styling the tokens don't provide. Persistence (localStorage) is
-      intentionally omitted in this preview. Next: utilities + core UI (buttons, forms, modal, tabs, skeletons).</p>
+    <p class="footnote">Everything on this page is the compiled library plus a token-driven demo; the demo
+      itself uses no styling the tokens don't provide. Your deck choices are saved in this browser
+      (<code>localStorage</code>) and shared with the <a href="landing.html">landing page</a>'s customizer.</p>
   </footer>
 </main>
 
@@ -1405,9 +1479,12 @@ mark.k { background: var(--sk-color-primary-soft); color: inherit; padding:0 .25
     });
     lines.push("  --sk-accent-600: " + toHex(resolveColor("--sk-accent-600")) + ";");
     // structural knobs from the deck
-    lines.push("  --sk-radius: " + document.getElementById("r-radius").value + "px;");
-    lines.push("  --sk-space-gutter: " + document.getElementById("r-gutter").value + "px;");
-    lines.push("  --sk-space-section: " + document.getElementById("r-section").value + "px;");
+    // … only the ones you actually moved: untouched knobs keep the library
+    // default (the section rhythm is a fluid clamp(), not a fixed px value).
+    var t = window.ShopKitCustomizer.get();
+    KNOB_VARS.forEach(function (k) {
+      if (t.touched[k.key]) lines.push("  " + k.cssVar + ": " + t.state[k.key] + "px;");
+    });
     lines.push("}");
     var out = lines.join("\n");
     if (currentMode() !== "system") {
@@ -1424,42 +1501,44 @@ mark.k { background: var(--sk-color-primary-soft); color: inherit; padding:0 .25
     });
   }
 
-  /* ---- wire segmented controls ---- */
-  function wireSeg(id, apply) {
-    var seg = document.getElementById(id);
-    seg.addEventListener("click", function (e) {
-      var btn = e.target.closest("button"); if (!btn) return;
-      seg.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
-      apply(btn.getAttribute("data-v"));
-      refreshAll();
+  /* ---- the deck is a VIEW of the shared customizer state ----
+     Every control writes through ShopKitCustomizer.set() (validated, applied,
+     persisted to localStorage) and the deck repaints from the change event, so
+     the theme survives navigation to/from the landing page. */
+  var SK = window.ShopKitCustomizer;
+  var SEGS = { "seg-mode": "mode", "seg-brand": "brand", "seg-motion": "motion", "seg-dir": "dir" };
+  var KNOB_VARS = [
+    { key: "radius",  cssVar: "--sk-radius",        id: "radius" },
+    { key: "gutter",  cssVar: "--sk-space-gutter",  id: "gutter" },
+    { key: "section", cssVar: "--sk-space-section", id: "section" }
+  ];
+  Object.keys(SEGS).forEach(function (id) {
+    document.getElementById(id).addEventListener("click", function (e) {
+      var btn = e.target.closest("button");
+      if (btn) SK.set(SEGS[id], btn.getAttribute("data-v"));
+    });
+  });
+  KNOB_VARS.forEach(function (k) {
+    document.getElementById("r-" + k.id).addEventListener("input", function (e) {
+      SK.set(k.key, e.target.value);
+    });
+  });
+  function syncDeck() {
+    var t = SK.get();
+    Object.keys(SEGS).forEach(function (id) {
+      document.getElementById(id).querySelectorAll("button").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === t.state[SEGS[id]]));
+      });
+    });
+    KNOB_VARS.forEach(function (k) {
+      // Untouched knobs show what the stylesheet actually resolves to right now
+      // (e.g. the fluid section value at this viewport), not a made-up default.
+      var px = t.touched[k.key] ? t.state[k.key] : Math.round(resolveLenPx(k.cssVar));
+      document.getElementById("r-" + k.id).value = px;
+      document.getElementById("v-" + k.id).textContent = px + "px" + (t.touched[k.key] ? "" : " · auto");
     });
   }
-  wireSeg("seg-mode", function (v) {
-    if (v === "system") root.removeAttribute("data-theme");
-    else root.setAttribute("data-theme", v);
-  });
-  wireSeg("seg-brand", function (v) {
-    if (v === "aurora") root.removeAttribute("data-brand");
-    else root.setAttribute("data-brand", v);
-  });
-  wireSeg("seg-motion", function (v) {
-    if (v === "off") root.setAttribute("data-motion", "off");
-    else root.removeAttribute("data-motion");
-  });
-  wireSeg("seg-dir", function (v) { root.setAttribute("dir", v); });
-
-  /* ---- wire sliders ---- */
-  function wireRange(id, cssVar, valId, unit) {
-    var r = document.getElementById(id), out = document.getElementById(valId);
-    r.addEventListener("input", function () {
-      root.style.setProperty(cssVar, r.value + unit);
-      out.textContent = r.value + unit;
-      refreshAll();
-    });
-  }
-  wireRange("r-radius", "--sk-radius", "v-radius", "px");
-  wireRange("r-gutter", "--sk-space-gutter", "v-gutter", "px");
-  wireRange("r-section", "--sk-space-section", "v-section", "px");
+  document.addEventListener("shopkit:themechange", function () { syncDeck(); refreshAll(); });
 
   /* ---- copy button ---- */
   document.getElementById("copybtn").addEventListener("click", function () {
@@ -1487,44 +1566,11 @@ mark.k { background: var(--sk-color-primary-soft); color: inherit; padding:0 .25
 
   /* ---- init ---- */
   buildInspector(); buildContrast();
-  // set slider defaults onto root so the copy block + everything matches immediately
-  root.style.setProperty("--sk-radius", "10px");
-  root.style.setProperty("--sk-space-gutter", "24px");
-  root.style.setProperty("--sk-space-section", "72px");
+  syncDeck();
   refreshAll();
 })();
 </script>
 <script>
-/* ---- ARIA tabs: roving tabindex + panel toggle (works for any .sk-tabs) ---- */
-document.querySelectorAll(".sk-tabs").forEach(function (tabs) {
-  var list = tabs.querySelector('[role="tablist"]');
-  if (!list) return;
-  var tabEls = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
-  function select(tab) {
-    tabEls.forEach(function (t) {
-      var on = t === tab;
-      t.setAttribute("aria-selected", on ? "true" : "false");
-      t.tabIndex = on ? 0 : -1;
-      var panel = document.getElementById(t.getAttribute("aria-controls"));
-      if (panel) panel.hidden = !on;
-    });
-  }
-  list.addEventListener("click", function (e) {
-    var tab = e.target.closest('[role="tab"]');
-    if (tab) select(tab);
-  });
-  list.addEventListener("keydown", function (e) {
-    var i = tabEls.indexOf(document.activeElement);
-    if (i < 0) return;
-    var next;
-    if (e.key === "ArrowRight") next = tabEls[(i + 1) % tabEls.length];
-    else if (e.key === "ArrowLeft") next = tabEls[(i - 1 + tabEls.length) % tabEls.length];
-    else if (e.key === "Home") next = tabEls[0];
-    else if (e.key === "End") next = tabEls[tabEls.length - 1];
-    if (next) { e.preventDefault(); select(next); next.focus(); }
-  });
-});
-
 /* ---- motion demo: re-trigger the enter animations ---- */
 function replayMotion() {
   document.querySelectorAll("#motion-demo .motile").forEach(function (el) {
@@ -1535,5 +1581,6 @@ function replayMotion() {
   });
 }
 </script>
+<script src="demo.js"></script>
 </body>
 </html>

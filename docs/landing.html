@@ -9,13 +9,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
-<!-- ShopKit library (compiled) -->
-<link id="sk-css" rel="stylesheet" href="../dist/shopkit.css">
-<script>
-  if (window.location.hostname.includes('github.io')) {
-    document.getElementById('sk-css').href = 'https://cdn.jsdelivr.net/gh/BitsNPixs/shopkit@main/dist/shopkit.css';
-  }
-</script>
+<!-- ShopKit library (compiled). `npm run build` copies dist/shopkit.min.css next to
+     these pages, so the same relative path works from disk and from GitHub Pages. -->
+<link rel="stylesheet" href="shopkit.min.css">
+<!-- Blocking on purpose: applies the saved theme before first paint (no flash). -->
+<script src="customizer.js"></script>
 
 <style>
 /* ═══════════════════════════════════════════════════════════════════════
@@ -86,10 +84,9 @@
 
 <!-- ══════════════════ ANNOUNCEMENT ══════════════════ -->
 <div class="sk-announcement sk-announcement--primary" id="promo">
-  v0.1 · 28 components · 18.9&nbsp;KB gzip · copy-paste ready ·
+  v0.1 · 28 components · 19.2&nbsp;KB gzip · copy-paste ready ·
   <a class="sk-announcement__link" href="index.html">Browse the kit →</a>
-  <button class="sk-announcement__close" type="button" aria-label="Dismiss announcement"
-          onclick="document.getElementById('promo').hidden=true">✕</button>
+  <button class="sk-announcement__close" type="button" aria-label="Dismiss announcement">✕</button>
 </div>
 
 <!-- ══════════════════ NAVBAR ══════════════════ -->
@@ -99,7 +96,7 @@
     <li><a class="sk-navbar__link" href="index.html">Components</a></li>
     <li><a class="sk-navbar__link" href="index.html#tokens">Tokens</a></li>
     <li><a class="sk-navbar__link" href="index.html#motion">Motion</a></li>
-    <li><a class="sk-navbar__link" href="https://github.com" rel="noopener">GitHub</a></li>
+    <li><a class="sk-navbar__link" href="https://github.com/BitsNPixs/shopkit" rel="noopener">GitHub</a></li>
   </ul>
   <div class="sk-navbar__actions">
     <a class="sk-btn" href="index.html">Get started</a>
@@ -219,7 +216,7 @@
               <span class="sk-badge sk-badge--bestseller">Bestseller</span>
             </div>
             <div class="sk-product-card__wishlist">
-              <button type="button" class="sk-wishlist" aria-pressed="true" aria-label="Remove from wishlist">
+              <button type="button" class="sk-wishlist" aria-pressed="true" aria-label="Add to wishlist">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 1 0-7.8 7.8l1.1 1L12 21l7.7-7.6 1.1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
               </button>
             </div>
@@ -383,7 +380,7 @@
         <p class="codelabel">CDN · one link tag</p>
 <pre class="code"><span class="tok-com">&lt;!-- drop into your &lt;head&gt; --&gt;</span>
 <span class="tok-tag">&lt;link</span> rel=<span class="tok-str">"stylesheet"</span>
-      href=<span class="tok-str">"https://cdn.jsdelivr.net/npm/shopkit/dist/shopkit.css"</span><span class="tok-tag">&gt;</span></pre>
+      href=<span class="tok-str">"https://cdn.jsdelivr.net/gh/BitsNPixs/shopkit@main/dist/shopkit.min.css"</span><span class="tok-tag">&gt;</span></pre>
       </div>
       <div class="sk-col-12 sk-col-md-6">
         <p class="codelabel">npm · Sass sources</p>
@@ -397,7 +394,7 @@ npm install shopkit
 
     <div class="sk-cluster sk-mt-6">
       <a class="sk-btn sk-btn--lg" href="index.html">Browse the kit</a>
-      <a class="sk-btn sk-btn--ghost sk-btn--lg" href="https://github.com" rel="noopener">Read the docs</a>
+      <a class="sk-btn sk-btn--ghost sk-btn--lg" href="https://github.com/BitsNPixs/shopkit" rel="noopener">Read the docs</a>
     </div>
   </section>
 
@@ -420,7 +417,7 @@ npm install shopkit
       <nav class="sk-footer__col">
         <h3 class="sk-footer__heading">Resources</h3>
         <a class="sk-footer__link" href="index.html">Docs</a>
-        <a class="sk-footer__link" href="https://github.com" rel="noopener">GitHub</a>
+        <a class="sk-footer__link" href="https://github.com/BitsNPixs/shopkit" rel="noopener">GitHub</a>
         <a class="sk-footer__link" href="https://opensource.org/license/mit" rel="noopener">License</a>
       </nav>
     </div>
@@ -428,12 +425,12 @@ npm install shopkit
       <span>© 2026 ShopKit · MIT</span>
       <div class="sk-footer__legal">
         <a class="sk-footer__link" href="index.html">Components</a>
-        <a class="sk-footer__link" href="https://github.com" rel="noopener">GitHub</a>
+        <a class="sk-footer__link" href="https://github.com/BitsNPixs/shopkit" rel="noopener">GitHub</a>
       </div>
     </div>
   </div>
 </footer>
 
-<script src="customizer.js" defer></script>
+<script src="demo.js"></script>
 </body>
 </html>
