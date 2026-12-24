@@ -13,7 +13,7 @@ file is the *plan & checklist*. Update the checkboxes here whenever a piece ship
 | | |
 |---|---|
 | **Date** | 2026-07-21 |
-| **Current phase** | Phase 8 — Docs site + floating customizer (✅ complete) · Phase 9 next |
+| **Current phase** | Phase 9 — Release infrastructure (🚧 publish pending) |
 | **Compiled core** | **19.2 KB gzip** (min) · budget 30 KB · **64% used** |
 | **Guards passing** | `lint` (logical-props) ✅ · `size` (budget) ✅ · `parity` (React↔CSS) ✅ |
 
@@ -134,7 +134,7 @@ Cascade layer order (later wins; all library CSS is layered so unlayered consume
 - [x] Docs: "Motion system" section — replayable enter animations + live loops
 
 ### Phase 7 — React parity layer ✅
-- [x] `@shopkit/react` ([`react/`](react/)) — thin, typed, forwardRef components emitting the exact
+- [x] `@bitsnpixs/shopkit-react` ([`react/`](react/)) — thin, typed, forwardRef components emitting the exact
       same `sk-` classes and reading the same tokens; TypeScript, ESM + `.d.ts` via `tsc`
 - [x] **One class contract** ([`react/src/classes.ts`](react/src/classes.ts)) — no component inlines
       a `sk-` literal; variant/size unions are `keyof typeof cls.*`
@@ -155,8 +155,17 @@ Cascade layer order (later wins; all library CSS is layered so unlayered consume
       customizer; offline-safe (emoji/gradient placeholders).
 - [x] Docs site wired: landing ⇄ [component showcase](docs/index.html) cross-linked.
 
-### Phase 9 — Release infrastructure ⬜
-- [ ] GitHub Pages · npm/jsDelivr publish · size CI gate · full storefront demo
+### Phase 9 — Release infrastructure 🚧
+- [x] GitHub Pages — served from `/docs` on `main`; the build copies the stylesheet into `docs/`
+- [x] CI gate ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) — `npm run verify` (build · lint ·
+      size budget · React build · parity) on every push and PR, plus a check that the committed
+      build outputs are current
+- [x] Publish-ready packages — `@bitsnpixs/shopkit` and `@bitsnpixs/shopkit-react` (the unscoped
+      `shopkit` name on npm belongs to someone else): `exports`/`sass`/`style` entry points,
+      `LICENSE`, repository metadata
+- [ ] `npm publish` both packages (needs the `@bitsnpixs` npm org), then pin the CDN snippet to a
+      version tag
+- [ ] Full storefront demo
 
 ---
 
