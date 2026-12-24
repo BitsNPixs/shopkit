@@ -6,7 +6,11 @@ export interface WishlistProps extends Omit<ButtonHTMLAttributes<HTMLButtonEleme
     defaultPressed?: boolean;
     /** Fires with the next pressed state when toggled. */
     onPressedChange?: (pressed: boolean) => void;
-    /** Accessible label. */
+    /**
+     * Accessible label. Keep it state-neutral: `aria-pressed` already announces
+     * on/off, so a label that also flips ("Remove from…") reads as a
+     * contradiction ("Remove from wishlist, pressed").
+     */
     label?: string;
 }
 export declare const Wishlist: import("react").ForwardRefExoticComponent<WishlistProps & import("react").RefAttributes<HTMLButtonElement>>;

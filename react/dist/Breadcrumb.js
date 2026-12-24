@@ -6,7 +6,7 @@ import { forwardRef } from "react";
 import { cls } from "./classes.js";
 import { cx } from "./cx.js";
 export const Breadcrumb = forwardRef(function Breadcrumb({ ariaLabel, className, children, ...rest }, ref) {
-    return (_jsx("nav", { ref: ref, "aria-label": ariaLabel ?? "Breadcrumb", ...rest, children: _jsx("ol", { className: cx(cls.breadcrumbList, className), children: children }) }));
+    return (_jsx("nav", { ref: ref, "aria-label": ariaLabel ?? "Breadcrumb", ...rest, className: cx(cls.breadcrumb, className), children: _jsx("ol", { className: cls.breadcrumbList, children: children }) }));
 });
 export const BreadcrumbItem = forwardRef(function BreadcrumbItem({ current, className, children, ...rest }, ref) {
     return (_jsx("li", { ref: ref, "aria-current": current ? "page" : undefined, className: cx(cls.breadcrumbItem, className), ...rest, children: children }));

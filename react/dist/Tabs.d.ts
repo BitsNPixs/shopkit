@@ -1,4 +1,4 @@
-import type { HTMLAttributes } from "react";
+import type { HTMLAttributes, ButtonHTMLAttributes } from "react";
 export interface TabsProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChange"> {
     /** Controlled selected value. */
     value?: string;
@@ -13,7 +13,7 @@ export declare function Tabs({ value, defaultValue, onValueChange, pill, classNa
 export interface TabsListProps extends HTMLAttributes<HTMLDivElement> {
 }
 export declare const TabsList: import("react").ForwardRefExoticComponent<TabsListProps & import("react").RefAttributes<HTMLDivElement>>;
-export interface TabProps extends Omit<HTMLAttributes<HTMLButtonElement>, "id"> {
+export interface TabProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "id" | "value" | "type"> {
     /** Unique value identifying this tab / its panel. */
     value: string;
 }

@@ -129,6 +129,7 @@ export const cls = {
   cardActions: p("product-card__actions"),
 
   // ── Breadcrumb ──
+  breadcrumb: p("breadcrumb"),
   breadcrumbList: p("breadcrumb__list"),
   breadcrumbItem: p("breadcrumb__item"),
   breadcrumbLink: p("breadcrumb__link"),

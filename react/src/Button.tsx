@@ -4,6 +4,7 @@
 // the class contract so they can never name a class the CSS doesn't define.
 import { forwardRef } from "react";
 import type {
+  MouseEventHandler,
   ButtonHTMLAttributes,
   AnchorHTMLAttributes,
   ForwardedRef,
@@ -56,6 +57,15 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
       className,
     );
     const busy = loading || undefined;
+    // `.sk-btn--loading` only blocks the pointer (pointer-events: none), so
+    // Enter/Space would still fire. Swallow activation while loading —
+    // preventDefault also stops a type="submit" from submitting the form.
+    const guard = <E extends HTMLElement>(handler?: MouseEventHandler<E>): MouseEventHandler<E> | undefined =>
+      loading
+        ? (e) => {
+            e.preventDefault();
+          }
+        : handler;
 
     if (as === "a") {
       return (
@@ -64,6 +74,7 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
           className={classes}
           aria-busy={busy}
           {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)}
+          onClick={guard((rest as AnchorHTMLAttributes<HTMLAnchorElement>).onClick)}
         >
           {children}
         </a>
@@ -78,6 +89,7 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
         className={classes}
         aria-busy={busy}
         {...btnRest}
+        onClick={guard(btnRest.onClick)}
       >
         {children}
       </button>

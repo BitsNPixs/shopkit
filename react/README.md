@@ -61,8 +61,22 @@ layout, not state.
 **E-commerce** — `Price`, `Rating`, `Swatch`/`Swatches`, `Stepper`, `Wishlist`,
 `ProductCard` (+ parts), `Breadcrumb` (+ parts), `Pagination` (+ parts).
 
-Stateful components (`Modal`, `Tabs`, `Stepper`, `Wishlist`) support both controlled and
-uncontrolled use; everything forwards refs and spreads native props.
+Stateful components (`Tabs`, `Stepper`, `Wishlist`) support both controlled and uncontrolled
+use; `Modal` is controlled only (`open` is required). Components forward refs and spread
+native props — except the `Tabs` and `Modal` roots, which are plain function components.
+
+Behaviour worth knowing:
+
+- `Tabs` with neither `value` nor `defaultValue` selects the first enabled tab on mount (pass
+  `defaultValue` for SSR so the server markup already has a selection). Arrow keys follow
+  the visual order under `dir="rtl"`.
+- `Stepper` lets the user type freely and clamps to `min`/`max` on blur or Enter.
+- `PaginationLink` / `PaginationEllipsis` render their own `<li>` — don't wrap them in one.
+  `PaginationLink` takes `disabled` for inert prev/next links.
+- `Button loading` swallows activation (pointer **and** keyboard) and sets `aria-busy`.
+- `Wishlist`'s label stays constant ("Add to wishlist"); `aria-pressed` carries the state.
+- Stateful modules (`Tabs`, `Modal`, `Stepper`, `Wishlist`) are marked `"use client"`, so the
+  package can be imported from React Server Components.
 
 ---
 
