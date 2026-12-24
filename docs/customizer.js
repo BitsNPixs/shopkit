@@ -6,7 +6,18 @@
 // page live (mode · brand · radius · gutter · section rhythm · motion · dir),
 // persists the choice to localStorage, and hands back a paste-ready :root block.
 //
-//     <script src="customizer.js" defer></script>
+//     <script src="customizer.js"></script>          (in <head>, NOT deferred)
+//
+// Load it as a plain blocking script in <head> so the saved theme is applied
+// before first paint (no flash of the default theme); the UI itself is injected
+// once the DOM is ready. Add `data-ui="none"` to apply + persist the theme
+// without the floating button — for pages that render their own controls
+// through the small API below:
+//
+//     ShopKitCustomizer.get()            → { state, touched }
+//     ShopKitCustomizer.set(key, value)  → validate, apply, persist
+//     ShopKitCustomizer.reset()
+//     document.addEventListener("shopkit:themechange", …)   // fired after every change
 //
 // It only writes attributes on <html> (data-theme / data-brand / data-motion /
 // dir) and a handful of semantic CSS variables — exactly the public runtime
@@ -17,6 +28,8 @@
 
   var KEY = "shopkit-customizer";
   var root = document.documentElement;
+  var script = document.currentScript;
+  var showUi = !(script && script.getAttribute("data-ui") === "none");
 
   // Defaults mirror the library's own defaults (see tokens/_semantic.scss).
   // NOTE: `section` here is only the slider's starting position — the library's
@@ -94,8 +107,11 @@
     if (state.mode === "system") root.removeAttribute("data-theme");
     else root.setAttribute("data-theme", state.mode);
 
-    root.setAttribute("data-brand", state.brand);
-    root.setAttribute("dir", state.dir);
+    // Only write what differs from the page's own defaults: aurora is the
+    // un-attributed default brand, and `dir` is left alone until chosen.
+    if (state.brand === "aurora") root.removeAttribute("data-brand");
+    else root.setAttribute("data-brand", state.brand);
+    if (touched.dir) root.setAttribute("dir", state.dir);
 
     if (state.motion === "off") root.setAttribute("data-motion", "off");
     else root.removeAttribute("data-motion");
@@ -112,7 +128,38 @@
     else root.style.removeProperty(prop);
   }
 
-  // The paste-ready override block (only non-default values).
+  // ── Public API: one source of truth for every control surface on the page ──
+  function notify() {
+    document.dispatchEvent(new CustomEvent("shopkit:themechange", {
+      detail: { state: Object.assign({}, state), touched: Object.assign({}, touched) },
+    }));
+  }
+  function setKnob(key, raw) {
+    var v = sanitize(key, raw);
+    if (v === null) return false;
+    state[key] = v;
+    touched[key] = true;
+    apply(); save(); notify();
+    return true;
+  }
+  function resetAll() {
+    var hadDir = touched.dir;
+    state = Object.assign({}, DEFAULTS);
+    touched = {};
+    if (hadDir) root.setAttribute("dir", DEFAULTS.dir);
+    apply(); save(); notify();
+  }
+  window.ShopKitCustomizer = {
+    get: function () {
+      return { state: Object.assign({}, state), touched: Object.assign({}, touched) };
+    },
+    set: setKnob,
+    reset: resetAll,
+  };
+
+  // The paste-ready override block. Variables are listed for every knob the
+  // user has set (`touched`) — the same test `apply()` uses — so the block
+  // always matches what is actually applied to the page.
   function themeCss() {
     var lines = [];
     if (state.mode !== "system") lines.push('/* set data-theme="' + state.mode + '" on <html> */');
@@ -120,9 +167,9 @@
     if (state.dir !== "ltr") lines.push('/* set dir="' + state.dir + '" on <html> */');
     if (state.motion !== "on") lines.push('/* set data-motion="off" on <html> */');
     var vars = [];
-    if (state.radius !== DEFAULTS.radius) vars.push("  --sk-radius: " + state.radius + "px;");
-    if (state.gutter !== DEFAULTS.gutter) vars.push("  --sk-space-gutter: " + state.gutter + "px;");
-    if (state.section !== DEFAULTS.section) vars.push("  --sk-space-section: " + state.section + "px;");
+    if (touched.radius) vars.push("  --sk-radius: " + state.radius + "px;");
+    if (touched.gutter) vars.push("  --sk-space-gutter: " + state.gutter + "px;");
+    if (touched.section) vars.push("  --sk-space-section: " + state.section + "px;");
     var css = lines.join("\n");
     if (vars.length) css += (css ? "\n" : "") + ":root {\n" + vars.join("\n") + "\n}";
     return css || ":root { /* defaults — nothing to override */ }";
@@ -138,8 +185,8 @@
     ".skc-fab:hover{transform:translateY(-2px)}",
     ".skc-fab:focus-visible{outline:3px solid var(--sk-color-primary);outline-offset:2px}",
     ".skc-fab svg{inline-size:1.5rem;block-size:1.5rem}",
-    ".skc-panel{position:fixed;inset-block-end:1.25rem;inset-inline-end:1.25rem;z-index:2147483001;",
-    "inline-size:min(20rem,calc(100vw - 2rem));max-block-size:min(38rem,calc(100dvh - 2rem));overflow-y:auto;",
+    ".skc-panel{position:fixed;inset-block-end:5.25rem;inset-inline-end:1.25rem;z-index:2147483001;",
+    "inline-size:min(20rem,calc(100vw - 2rem));max-block-size:min(38rem,calc(100dvh - 6.5rem));overflow-y:auto;",
     "display:none;flex-direction:column;gap:var(--sk-space-4);padding:var(--sk-space-5);",
     "background:var(--sk-color-surface);color:var(--sk-color-text);border:1px solid var(--sk-color-border);",
     "border-radius:var(--sk-radius-lg);box-shadow:var(--sk-shadow-xl);font-family:var(--sk-font-body)}",
@@ -189,7 +236,7 @@
     var fab = document.createElement("button");
     fab.className = "skc-fab";
     fab.type = "button";
-    fab.setAttribute("aria-label", "Open theme customizer");
+    fab.setAttribute("aria-label", "Theme customizer");
     fab.setAttribute("aria-expanded", "false");
     fab.setAttribute("aria-controls", "skc-panel");
     fab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' +
@@ -248,51 +295,56 @@
     } catch (e) { return false; }
   }
 
+  function refreshRanges(panel) {
+    panel.querySelectorAll("input[data-range]").forEach(function (r) {
+      var key = r.dataset.range;
+      r.value = state[key];
+      var out = panel.querySelector('[data-out="' + key + '"]');
+      if (out) out.textContent = state[key] + "px";
+    });
+  }
+
   function wire(fab, panel) {
-    var lastFocus = null;
-    function open(o) {
+    function isOpen() { return panel.hasAttribute("data-open"); }
+    function open(o, returnFocus) {
       if (o) {
-        lastFocus = document.activeElement;
         panel.setAttribute("data-open", "");
         fab.setAttribute("aria-expanded", "true");
-        // Move focus into the panel; the FAB stays visible & reachable (its
-        // aria-expanded lives on a rendered control, not a display:none one).
-        var first = panel.querySelector(".skc-x") ||
-          panel.querySelector("button, input, [tabindex]");
-        if (first && typeof first.focus === "function") first.focus();
+        // Move focus into the panel. The FAB stays visible beneath it (the
+        // panel sits above, not over, the button) and acts as the toggle.
+        var first = panel.querySelector(".skc-x");
+        if (first) first.focus();
       } else {
         panel.removeAttribute("data-open");
         fab.setAttribute("aria-expanded", "false");
-        // Return focus to the trigger (or wherever it was before opening).
-        var back = fab && typeof fab.focus === "function" ? fab : lastFocus;
-        if (back && typeof back.focus === "function") back.focus();
+        if (returnFocus !== false) fab.focus();
       }
     }
-    fab.addEventListener("click", function () { open(true); });
+    fab.addEventListener("click", function () { open(!isOpen()); });
     panel.querySelector(".skc-x").addEventListener("click", function () { open(false); });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && panel.hasAttribute("data-open")) open(false);
+      if (e.key === "Escape" && isOpen()) open(false);
+    });
+    // Click outside the panel (and not on the toggle) dismisses it; focus is
+    // left wherever the user clicked.
+    document.addEventListener("pointerdown", function (e) {
+      if (!isOpen() || panel.contains(e.target) || fab.contains(e.target)) return;
+      open(false, false);
     });
 
-    // Segmented choices
+    // Controls write through the shared API; the panel repaints from the
+    // change event, so it also follows changes made by other controls on the
+    // page (or another tab's UI via ShopKitCustomizer.set).
     panel.querySelectorAll(".skc-seg button").forEach(function (b) {
-      b.addEventListener("click", function () {
-        state[b.dataset.key] = b.dataset.value;
-        touched[b.dataset.key] = true;
-        apply(); save(); refreshSegs(panel); refreshOut(panel);
-      });
+      b.addEventListener("click", function () { setKnob(b.dataset.key, b.dataset.value); });
     });
-    // Ranges
     panel.querySelectorAll("input[data-range]").forEach(function (r) {
-      r.addEventListener("input", function () {
-        var key = r.dataset.range;
-        state[key] = parseInt(r.value, 10);
-        touched[key] = true;
-        var out = panel.querySelector('[data-out="' + key + '"]');
-        if (out) out.textContent = state[key] + "px";
-        apply(); save(); refreshOut(panel);
-      });
+      r.addEventListener("input", function () { setKnob(r.dataset.range, r.value); });
     });
+    document.addEventListener("shopkit:themechange", function () {
+      refreshSegs(panel); refreshRanges(panel); refreshOut(panel);
+    });
+
     // Actions
     panel.querySelector('[data-act="copy"]').addEventListener("click", function (e) {
       var btn = e.currentTarget;
@@ -307,24 +359,16 @@
         if (legacyCopy(txt)) done(); else fail();
       }
     });
-    panel.querySelector('[data-act="reset"]').addEventListener("click", function () {
-      state = Object.assign({}, DEFAULTS);
-      touched = {};
-      apply(); save();
-      panel.querySelectorAll("input[data-range]").forEach(function (r) {
-        r.value = state[r.dataset.range];
-        var out = panel.querySelector('[data-out="' + r.dataset.range + '"]');
-        if (out) out.textContent = state[r.dataset.range] + "px";
-      });
-      refreshSegs(panel); refreshOut(panel);
-    });
+    panel.querySelector('[data-act="reset"]').addEventListener("click", resetAll);
   }
 
   // ── Boot: apply saved state immediately, then inject the UI ──
   apply();
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", build);
-  } else {
-    build();
+  if (showUi) {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", build);
+    } else {
+      build();
+    }
   }
 })();
