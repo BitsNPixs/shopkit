@@ -4,16 +4,15 @@
 //      @use "shopkit/scss/shopkit";
 //  or compile it to dist/shopkit.css and link the CDN build.
 //
-//  Phase 1 (Foundation) ships: cascade layers, the 3-tier token system,
-//  reset, typography, a11y base, and the container / grid / section layout
-//  with light + dark + multi-brand plumbing. Components, utilities, motion,
-//  and the React layer arrive in later phases and slot into the layers already
-//  declared here.
+//  To change build-time knobs (prefix, breakpoints, scales), configure the
+//  config module BEFORE loading this entry:
+//      @use "shopkit/scss/config" with ($prefix: "acme");
+//      @use "shopkit/scss/shopkit";
 // ═══════════════════════════════════════════════════════════════════════════
 
 @use "layers";     // 1 · declare @layer order (emits first)
 @use "tokens";     // 2 · @layer sk.tokens  (+ sk.components control metrics)
 @use "base";       // 3 · @layer sk.reset, sk.base
 @use "layout";     // 4 · @layer sk.layout
-@use "components"; // 5 · @layer sk.components  (button; more in Phase 2)
-@use "utilities";  // 6 · @layer sk.utilities  (spacing · display · flex)
+@use "components"; // 5 · @layer sk.components  (core UI · commerce · sections)
+@use "utilities";  // 6 · @layer sk.utilities  (spacing · display · flex · animation)

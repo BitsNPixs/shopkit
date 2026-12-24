@@ -35,31 +35,43 @@ $brands: (
   }
 }
 
-// ── Brand-derived colors (depend on mode). Derive from pointer ramps.
-@mixin brand($mode) {
+// ── Mode toggles ("space toggle" technique) ────────────────────────────────
+// Two PRIVATE inherited flags record the mode in scope. Exactly one is the
+// guaranteed-invalid value (`initial`) and the other is empty, so
+//     var(--sk-if-light, A) var(--sk-if-dark, B)
+// resolves to A in light and B in dark. Every theme scope sets them; every
+// theme AND brand scope re-derives the brand colours through them. That makes
+// brand × mode correct at ANY nesting depth (a brand inside a light island
+// inside a dark page, …) without descendant-selector specificity games.
+@mixin mode($mode) {
   @if $mode == "light" {
-    --#{$prefix}-color-primary:          var(--#{$prefix}-brand-600);
-    --#{$prefix}-color-primary-hover:    var(--#{$prefix}-brand-700);
-    --#{$prefix}-color-primary-active:   var(--#{$prefix}-brand-800);
-    --#{$prefix}-color-primary-contrast: var(--#{$prefix}-white);
-    --#{$prefix}-color-primary-soft:     color-mix(in srgb, var(--#{$prefix}-brand-500) 12%, transparent);
-    --#{$prefix}-color-accent:           var(--#{$prefix}-accent-600);
-    --#{$prefix}-color-accent-hover:     var(--#{$prefix}-accent-700);
-    --#{$prefix}-color-accent-contrast:  var(--#{$prefix}-white);
-    --#{$prefix}-color-link:             var(--#{$prefix}-brand-600);
-    --#{$prefix}-color-link-hover:       var(--#{$prefix}-brand-700);
+    --#{$prefix}-if-light: initial;
+    --#{$prefix}-if-dark: ;
   } @else {
-    --#{$prefix}-color-primary:          var(--#{$prefix}-brand-400);
-    --#{$prefix}-color-primary-hover:    var(--#{$prefix}-brand-300);
-    --#{$prefix}-color-primary-active:   var(--#{$prefix}-brand-200);
-    --#{$prefix}-color-primary-contrast: var(--#{$prefix}-neutral-950);
-    --#{$prefix}-color-primary-soft:     color-mix(in srgb, var(--#{$prefix}-brand-400) 20%, transparent);
-    --#{$prefix}-color-accent:           var(--#{$prefix}-accent-400);
-    --#{$prefix}-color-accent-hover:     var(--#{$prefix}-accent-300);
-    --#{$prefix}-color-accent-contrast:  var(--#{$prefix}-neutral-950);
-    --#{$prefix}-color-link:             var(--#{$prefix}-brand-400);
-    --#{$prefix}-color-link-hover:       var(--#{$prefix}-brand-300);
+    --#{$prefix}-if-light: ;
+    --#{$prefix}-if-dark: initial;
   }
+}
+
+// Pick $light or $dark according to the mode flags in scope.
+@function by-mode($light, $dark) {
+  @return #{"var(--#{$prefix}-if-light, #{$light}) var(--#{$prefix}-if-dark, #{$dark})"};
+}
+
+// ── Brand-derived colors. Read the pointer ramps + mode flags in scope, so
+//    this one block is correct for every brand in every mode.
+@mixin brand {
+  $p: "--#{$prefix}-";
+  #{$p}color-primary:          #{by-mode("var(#{$p}brand-600)", "var(#{$p}brand-400)")};
+  #{$p}color-primary-hover:    #{by-mode("var(#{$p}brand-700)", "var(#{$p}brand-300)")};
+  #{$p}color-primary-active:   #{by-mode("var(#{$p}brand-800)", "var(#{$p}brand-200)")};
+  #{$p}color-primary-contrast: #{by-mode("var(#{$p}white)", "var(#{$p}neutral-950)")};
+  #{$p}color-primary-soft:     #{by-mode("color-mix(in srgb, var(#{$p}brand-500) 12%, transparent)", "color-mix(in srgb, var(#{$p}brand-400) 20%, transparent)")};
+  #{$p}color-accent:           #{by-mode("var(#{$p}accent-600)", "var(#{$p}accent-400)")};
+  #{$p}color-accent-hover:     #{by-mode("var(#{$p}accent-700)", "var(#{$p}accent-300)")};
+  #{$p}color-accent-contrast:  #{by-mode("var(#{$p}white)", "var(#{$p}neutral-950)")};
+  #{$p}color-link:             #{by-mode("var(#{$p}brand-600)", "var(#{$p}brand-400)")};
+  #{$p}color-link-hover:       #{by-mode("var(#{$p}brand-700)", "var(#{$p}brand-300)")};
 }
 
 // ── Surfaces / text / borders / shadow / commerce colors (depend on mode)
@@ -82,6 +94,9 @@ $brands: (
 
     --#{$prefix}-shadow-rgb: 20 29 48;
     --#{$prefix}-shadow-strength: 1;
+
+    // Native UI (checkboxes, scrollbars, pickers, autofill) follows the mode.
+    color-scheme: light;
 
     // commerce
     --#{$prefix}-color-price:            var(--#{$prefix}-neutral-900);
@@ -123,6 +138,8 @@ $brands: (
 
     --#{$prefix}-shadow-rgb: 0 0 0;
     --#{$prefix}-shadow-strength: 2.4;
+
+    color-scheme: dark;
 
     // commerce
     --#{$prefix}-color-price:            var(--#{$prefix}-neutral-50);
@@ -168,61 +185,57 @@ $brands: (
 
   // Layout ergonomics
   --#{$prefix}-product-min: 15rem;  // auto-fit product-grid min column width
-  --#{$prefix}-tap-target:  44px;   // min interactive hit area (WCAG 2.2 AA)
+  --#{$prefix}-tap-target:  44px;   // comfortable hit area (WCAG 2.5.5 AAA; AA minimum is 24px)
+
+  // Inline-direction multiplier for PHYSICAL transforms (translateX has no
+  // logical form): 1 in LTR, -1 under [dir="rtl"]. Drawer, cart and tooltip
+  // multiply their inline offsets by it so slides/centring mirror in RTL.
+  --#{$prefix}-dir: 1;
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
 // EMIT THE CASCADE
 // ═══════════════════════════════════════════════════════════════════════════
-@layer sk.tokens {
+@layer #{$prefix}.tokens {
 
   // ── Root defaults: knobs + default brand (aurora) pointers + LIGHT theme ──
   :root {
     @include knobs;
     @include alias(brand, indigo);
     @include alias(accent, violet);
+    @include mode("light");
     @include surface("light");
-    @include brand("light");
+    @include brand;
   }
 
-  // ── System preference (only when no explicit data-theme anywhere in scope) ─
-  // Generic: brand() reads whatever pointers are in scope, so this one block
-  // correctly darkens the default brand AND any nested brand.
+  // ── System preference (only when the root carries no explicit data-theme).
+  //    Flipping the flags on :root is enough: the root's own brand derivation
+  //    and every nested brand scope read them.
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme]) { @include surface("dark"); }
-    :root:not([data-theme]),
-    :root:not([data-theme]) [data-brand]:not([data-theme="light"]) {
-      @include brand("dark");
+    :root:not([data-theme]) {
+      @include mode("dark");
+      @include surface("dark");
     }
   }
 
-  // ── Explicit theme (works at root or on any nested wrapper) ──
-  [data-theme="light"] { @include surface("light"); }
-  [data-theme="dark"]  { @include surface("dark"); }
+  // ── Explicit theme (works at root or on any nested wrapper). Re-derives the
+  //    brand colours for whatever pointers are in scope. ──
+  [data-theme="light"] { @include mode("light"); @include surface("light"); @include brand; }
+  [data-theme="dark"]  { @include mode("dark");  @include surface("dark");  @include brand; }
 
-  // Default-brand colour under an explicit theme on a wrapper w/o its own brand.
-  [data-theme="light"]:not([data-brand]) { @include brand("light"); }
-  [data-theme="dark"]:not([data-brand])  { @include brand("dark"); }
-
-  // ── Per-brand scopes (attribute OR class). Aliases are unconditional; the
-  //    light derivation is the default, dark is overridden at higher specificity
-  //    when the brand sits in / carries a dark theme. ──
+  // ── Per-brand scopes (attribute OR class): re-point the ramps, re-derive. ──
   @each $name, $ramps in $brands {
-    $b: map.get($ramps, "brand");
-    $a: map.get($ramps, "accent");
-
     [data-brand="#{$name}"],
     .theme-#{$name} {
-      @include alias(brand, $b);
-      @include alias(accent, $a);
-      @include brand("light");
-    }
-
-    :is([data-brand="#{$name}"], .theme-#{$name}):is([data-theme="dark"]),
-    [data-theme="dark"] :is([data-brand="#{$name}"], .theme-#{$name}) {
-      @include brand("dark");
+      @include alias(brand, map.get($ramps, "brand"));
+      @include alias(accent, map.get($ramps, "accent"));
+      @include brand;
     }
   }
+
+  // ── Direction multiplier (see knobs) ──
+  [dir="rtl"] { --#{$prefix}-dir: -1; }
+  [dir="ltr"] { --#{$prefix}-dir: 1; }
 
   // ── Motion kill switches (token-driven → no !important needed) ──
   // Every animation/transition in ShopKit reads a duration token, so zeroing
@@ -241,5 +254,14 @@ $brands: (
     --#{$prefix}-dur-fast: 0ms;
     --#{$prefix}-dur-base: 0ms;
     --#{$prefix}-dur-slow: 0ms;
+  }
+  // Opt a SUBTREE back in (the root case is handled by the :not() above, but a
+  // nested wrapper would otherwise inherit the zeroed root tokens). Keep these
+  // values in step with tokens/_primitives.scss.
+  [data-motion="full"] {
+    --#{$prefix}-dur-instant: 80ms;
+    --#{$prefix}-dur-fast: 150ms;
+    --#{$prefix}-dur-base: 300ms;
+    --#{$prefix}-dur-slow: 600ms;
   }
 }

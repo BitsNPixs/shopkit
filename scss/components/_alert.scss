@@ -17,7 +17,7 @@
 @use "../config" as *;
 @use "../base/mixins" as *;
 
-@layer sk.components {
+@layer #{$prefix}.components {
   .#{$prefix}-alert {
     // ── Tier-3 tokens (default = info) ──
     --#{$prefix}-alert-bg:     var(--#{$prefix}-color-info-soft);
