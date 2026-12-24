@@ -14,7 +14,7 @@ file is the *plan & checklist*. Update the checkboxes here whenever a piece ship
 |---|---|
 | **Date** | 2026-07-21 |
 | **Current phase** | Phase 8 — Docs site + floating customizer (✅ complete) · Phase 9 next |
-| **Compiled core** | **18.9 KB gzip** (min) · budget 30 KB · **63% used** |
+| **Compiled core** | **19.2 KB gzip** (min) · budget 30 KB · **64% used** |
 | **Guards passing** | `lint` (logical-props) ✅ · `size` (budget) ✅ · `parity` (React↔CSS) ✅ |
 
 ---
@@ -72,7 +72,7 @@ Cascade layer order (later wins; all library CSS is layered so unlayered consume
 - [x] Motion kill-switches (tokens ready; full system = Phase 6)
 - [x] `docs/index.html` live theming demo · `scripts/size.cjs` budget report
 
-### Phase 2 — Utilities + Core UI 🚧
+### Phase 2 — Utilities + Core UI ✅
 **Utilities** (`scss/utilities/`, `@layer sk.utilities`, config-gated via `$utilities-enabled`)
 - [x] **Spacing** — margin/padding (all logical sides) · negative margins · curated responsive
 - [x] **Display** — block/inline/flex/… + responsive show-hide + `[hidden]` guard
@@ -139,7 +139,7 @@ Cascade layer order (later wins; all library CSS is layered so unlayered consume
 - [x] **One class contract** ([`react/src/classes.ts`](react/src/classes.ts)) — no component inlines
       a `sk-` literal; variant/size unions are `keyof typeof cls.*`
 - [x] **Parity guard** ([`scripts/parity.mjs`](scripts/parity.mjs), `npm run parity`) — asserts every
-      class + attribute the React layer emits exists in `dist/shopkit.css` (123 classes, 0 drift)
+      class + attribute the React layer emits exists in `dist/shopkit.css` (124 classes, 0 drift)
 - [x] Core UI + e-commerce widgets (Button, Badge, Alert, Modal, Tabs, Accordion, Skeleton, forms;
       Price, Rating, Swatch, Stepper, Wishlist, ProductCard, Breadcrumb, Pagination); controlled +
       uncontrolled state where relevant. Verified by a server-render smoke test.
@@ -200,6 +200,9 @@ npm run lint      # FAIL on any physical (non-logical) property  → RTL-safe gu
 npm run lint:fix  # autofix logical-property violations
 npm run size      # gzip budget report (fails if min+gzip > 30 KB)
 ```
+
+`npm run build` also copies `dist/shopkit.min.css` into `docs/` (GitHub Pages serves `/docs`, so
+the pages link that copy). Commit it together with `dist/`.
 
 Preview: open [`docs/index.html`](docs/index.html) in a browser — the control deck flips
 mode / brand / radius / gutter / section / motion / direction live.

@@ -2,7 +2,7 @@
 
 **The e-commerce design system you can copy-paste.** HTML + CSS authored in SCSS,
 with token-driven **runtime theming**, first-class **dark mode**, and **multi-brand**
-support on a single page — no recompile. An optional React layer (later phase) reuses
+support on a single page — no recompile. An optional React layer ([`@shopkit/react`](react/)) reuses
 the exact same tokens and class names.
 
 > **Status: Phases 1–8 complete.** Foundation, utilities, the full Core-UI + e-commerce
@@ -12,7 +12,7 @@ the exact same tokens and class names.
 > theme customizer** ([`docs/landing.html`](docs/landing.html)) all ship. Release infra (Phase 9) is
 > next. **Full plan & progress → [`PHASES.md`](PHASES.md).**
 
-Compiled core today: **18.9 KB gzip** (min) — 63% of the 30 KB budget, ~28 components +
+Compiled core today: **19.2 KB gzip** (min) — 64% of the 30 KB budget, ~28 components +
 a typed React layer.
 
 ---
@@ -21,7 +21,7 @@ a typed React layer.
 
 ### CDN (just paste a link)
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shopkit/dist/shopkit.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/BitsNPixs/shopkit@main/dist/shopkit.min.css">
 ```
 ```html
 <section class="sk-section sk-section--alt">
@@ -38,7 +38,7 @@ a typed React layer.
 ```
 ```bash
 npm install    # dart-sass + stylelint (logical-properties guard)
-npm run build  # -> dist/shopkit.css + dist/shopkit.min.css
+npm run build  # -> dist/shopkit.css + dist/shopkit.min.css (+ a copy in docs/ for the site)
 npm run lint   # fail the build on any physical (non-logical) property → RTL-safe
 npm run size   # gzip budget report
 ```
@@ -56,7 +56,7 @@ npm run size   # gzip budget report
 | **`@layer` cascade** | `reset → tokens → base → layout → components → utilities` | consumer (unlayered) CSS always wins — no specificity wars |
 | **Zero `!important`** | flat, low-specificity selectors throughout | overrides are predictable |
 | **Logical properties** | `margin-inline`, `inset-inline-start`, … everywhere | `dir="rtl"` just works |
-| **One source of truth** | React (later) emits the same classes + reads the same vars | CSS and framework can't drift |
+| **One source of truth** | React emits the same classes + reads the same vars | CSS and framework can't drift |
 | **Small, purgeable core** | tree-shakeable SCSS partials, prefixed classes | you pay only for what you use |
 
 ---
@@ -208,24 +208,24 @@ shopkit/
     tokens/               primitives · semantic · component
     base/                 mixins · reset · typography · a11y
     layout/               container · grid · section
-    components/           (Phase 2+)
-    utilities/            (Phase 2+)
+    components/           core UI · commerce · storefront sections
+    utilities/            spacing · display · flex · animation
     shopkit.scss          entry
   dist/                   compiled + minified CSS
-  docs/                   index.html (live theming demo) + preview.html
-  scripts/size.cjs        gzip budget report
+  react/                  @shopkit/react — typed parity layer
+  docs/                   landing.html · index.html (showcase) · customizer.js · demo.js
+                          (+ shopkit.min.css, copied from dist/ by the build for GitHub Pages)
+  scripts/                size.cjs (gzip budget) · parity.mjs (React↔CSS guard) · sync-docs.cjs
 ```
 
 ---
 
 ## Demo
 
-`docs/preview.html` is a standalone, token-driven page (open it in a browser). The
-control deck flips mode, brand, radius, gutter, section rhythm, motion, and text
-direction — everything re-skins live, proving the token system needs no rebuild. It
-also shows a live contrast check and a paste-ready "copy your theme" block (the seed of
-the Phase 8 floating customizer). Persistence (`localStorage`) is intentionally omitted
-in this preview.
+Open [`docs/landing.html`](docs/landing.html) (marketing page + floating theme customizer)
+or [`docs/index.html`](docs/index.html) (the full component showcase) in a browser. The
+showcase's control deck flips mode, brand, radius, gutter, section rhythm, motion, and text
+direction — everything re-skins live, proving the token system needs no rebuild.
 
 ## Roadmap
 
