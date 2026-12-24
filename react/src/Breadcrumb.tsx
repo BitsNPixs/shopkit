@@ -16,8 +16,8 @@ export const Breadcrumb = forwardRef<HTMLElement, BreadcrumbProps>(function Brea
   ref,
 ) {
   return (
-    <nav ref={ref} aria-label={ariaLabel ?? "Breadcrumb"} {...rest}>
-      <ol className={cx(cls.breadcrumbList, className)}>{children}</ol>
+    <nav ref={ref} aria-label={ariaLabel ?? "Breadcrumb"} {...rest} className={cx(cls.breadcrumb, className)}>
+      <ol className={cls.breadcrumbList}>{children}</ol>
     </nav>
   );
 });

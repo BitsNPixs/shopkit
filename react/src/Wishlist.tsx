@@ -1,3 +1,4 @@
+"use client";
 // WISHLIST — a toggle heart button emitting the `.sk-wishlist` class. Supports
 // controlled (`pressed` + `onPressedChange`) and uncontrolled (`defaultPressed`)
 // use. The CSS styles the SVG fill/stroke; no styling lives here.
@@ -14,7 +15,11 @@ export interface WishlistProps
   defaultPressed?: boolean;
   /** Fires with the next pressed state when toggled. */
   onPressedChange?: (pressed: boolean) => void;
-  /** Accessible label. */
+  /**
+   * Accessible label. Keep it state-neutral: `aria-pressed` already announces
+   * on/off, so a label that also flips ("Remove from…") reads as a
+   * contradiction ("Remove from wishlist, pressed").
+   */
   label?: string;
 }
 
@@ -32,7 +37,7 @@ export const Wishlist = forwardRef<HTMLButtonElement, WishlistProps>(function Wi
       type="button"
       className={cx(cls.wishlist, className)}
       aria-pressed={on}
-      aria-label={label ?? (on ? "Remove from wishlist" : "Add to wishlist")}
+      aria-label={label ?? "Add to wishlist"}
       onClick={(e) => {
         const next = !on;
         if (!isControlled) setState(next);

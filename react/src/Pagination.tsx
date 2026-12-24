@@ -1,5 +1,7 @@
 // PAGINATION — compound nav wrapper. The root renders <nav><ul> and emits the
 // `.sk-pagination*` classes from the contract; link/ellipsis are thin parts.
+// Each part renders its own <li>, so the output is always the valid
+// <nav><ul><li><a> structure the CSS documents — do not wrap parts in <li>.
 // No styling here — visuals come from dist/shopkit.css.
 import { forwardRef } from "react";
 import type { HTMLAttributes, AnchorHTMLAttributes } from "react";
@@ -25,19 +27,28 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
 export interface PaginationLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   /** Marks the current page — sets `aria-current="page"`. */
   current?: boolean;
+  /**
+   * Inert link (e.g. "previous" on page 1): sets `aria-disabled="true"`, drops
+   * the `href` and takes it out of the tab order.
+   */
+  disabled?: boolean;
 }
 
 export const PaginationLink = forwardRef<HTMLAnchorElement, PaginationLinkProps>(
-  function PaginationLink({ current, className, children, ...rest }, ref) {
+  function PaginationLink({ current, disabled, className, children, href, ...rest }, ref) {
     return (
-      <a
-        ref={ref}
-        aria-current={current ? "page" : undefined}
-        className={cx(cls.paginationLink, className)}
-        {...rest}
-      >
-        {children}
-      </a>
+      <li>
+        <a
+          ref={ref}
+          href={disabled ? undefined : href}
+          aria-current={current ? "page" : undefined}
+          aria-disabled={disabled ? true : undefined}
+          className={cx(cls.paginationLink, className)}
+          {...rest}
+        >
+          {children}
+        </a>
+      </li>
     );
   },
 );
@@ -45,9 +56,11 @@ export const PaginationLink = forwardRef<HTMLAnchorElement, PaginationLinkProps>
 export const PaginationEllipsis = forwardRef<HTMLSpanElement, HTMLAttributes<HTMLSpanElement>>(
   function PaginationEllipsis({ className, children, ...rest }, ref) {
     return (
-      <span ref={ref} aria-hidden="true" className={cx(cls.paginationEllipsis, className)} {...rest}>
-        {children ?? "…"}
-      </span>
+      <li>
+        <span ref={ref} aria-hidden="true" className={cx(cls.paginationEllipsis, className)} {...rest}>
+          {children ?? "…"}
+        </span>
+      </li>
     );
   },
 );

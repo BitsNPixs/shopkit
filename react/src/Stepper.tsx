@@ -1,3 +1,4 @@
+"use client";
 // STEPPER — a quantity control emitting the `.sk-stepper` classes. Supports
 // controlled (`value` + `onValueChange`) and uncontrolled (`defaultValue`) use.
 // No styling lives here; visuals come from dist/shopkit.css.
@@ -61,12 +62,30 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper
     onValueChange?.(clamped);
   };
 
-  const dec = (): void => commit(val - step);
-  const inc = (): void => commit(val + step);
+  // While the user types, the field shows their raw text (`draft`) so partial
+  // input ("" on the way to "25", or "2" with min=10) is never clamped out
+  // from under them. In-range numbers commit live; everything else waits for
+  // blur / Enter, where the draft is clamped (or discarded if not a number).
+  const [draft, setDraft] = useState<string | null>(null);
+
+  const dec = (): void => { setDraft(null); commit(val - step); };
+  const inc = (): void => { setDraft(null); commit(val + step); };
+  const parse = (raw: string): number | null => {
+    if (raw.trim() === "") return null;
+    const n = Number(raw);
+    return Number.isNaN(n) ? null : n;
+  };
   const handleInput = (e: React.ChangeEvent<HTMLInputElement>): void => {
-    const n = Number(e.target.value);
-    if (Number.isNaN(n)) return;
-    commit(n);
+    const raw = e.target.value;
+    setDraft(raw);
+    const n = parse(raw);
+    if (n !== null && clamp(n) === n) commit(n);
+  };
+  const settle = (): void => {
+    if (draft === null) return;
+    const n = parse(draft);
+    setDraft(null);
+    if (n !== null && clamp(n) !== val) commit(n);
   };
 
   return (
@@ -87,12 +106,16 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper
       <input
         className={cls.stepperInput}
         type="number"
-        value={val}
+        value={draft ?? val}
         min={min}
         max={max}
         step={step}
         aria-label={label ?? "Quantity"}
         onChange={handleInput}
+        onBlur={settle}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") settle();
+        }}
       />
       <button
         type="button"

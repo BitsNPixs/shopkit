@@ -113,6 +113,7 @@ export declare const cls: {
     readonly cardLink: string;
     readonly cardMeta: string;
     readonly cardActions: string;
+    readonly breadcrumb: string;
     readonly breadcrumbList: string;
     readonly breadcrumbItem: string;
     readonly breadcrumbLink: string;

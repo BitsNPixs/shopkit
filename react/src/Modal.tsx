@@ -1,13 +1,19 @@
+"use client";
 // MODAL — thin stateful wrapper over the native <dialog>. Controlled via `open`:
 // the effect calls showModal()/close() to match. All visuals come from the CSS;
 // this file only emits the `.sk-modal*` classes and manages the dialog element.
-import { forwardRef, useRef, useEffect, useId, createContext, useContext } from "react";
+import { forwardRef, useRef, useEffect, useId, useState, createContext, useContext } from "react";
 import type { HTMLAttributes, FormHTMLAttributes, ButtonHTMLAttributes, MouseEvent } from "react";
 import { cls } from "./classes.js";
 import { cx } from "./cx.js";
 
-// Lets <ModalTitle> pick up the id the <Modal> points `aria-labelledby` at.
-const ModalContext = createContext<{ titleId: string } | null>(null);
+// <ModalTitle> takes its default id from here and reports the id it actually
+// rendered with, so the <Modal>'s `aria-labelledby` never dangles: it follows a
+// consumer-supplied title id and is omitted when there is no title at all.
+const ModalContext = createContext<{
+  titleId: string;
+  setLabelId: (id: string | undefined) => void;
+} | null>(null);
 
 export type ModalSize = keyof typeof cls.modalSize;
 
@@ -26,6 +32,10 @@ export interface ModalProps extends HTMLAttributes<HTMLDialogElement> {
 export function Modal({ open, onClose, size, className, children, onClick, ...rest }: ModalProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
+  const [labelId, setLabelId] = useState<string | undefined>(undefined);
+  // An explicit name from the consumer wins; with `aria-label` we add nothing.
+  const labelledBy =
+    rest["aria-labelledby"] ?? (rest["aria-label"] ? undefined : labelId);
 
   useEffect(() => {
     const d = ref.current;
@@ -52,14 +62,14 @@ export function Modal({ open, onClose, size, className, children, onClick, ...re
   };
 
   return (
-    <ModalContext.Provider value={{ titleId }}>
+    <ModalContext.Provider value={{ titleId, setLabelId }}>
       <dialog
         ref={ref}
         className={cx(cls.modal, size && cls.modalSize[size], className)}
-        aria-labelledby={titleId}
         onClose={onClose}
         onClick={handleClick}
         {...rest}
+        aria-labelledby={labelledBy}
       >
         {children}
       </dialog>
@@ -92,8 +102,14 @@ export const ModalTitle = forwardRef<HTMLHeadingElement, HTMLAttributes<HTMLHead
     // Adopt the id the parent <Modal> points aria-labelledby at, unless the
     // consumer set their own id (which then wins).
     const ctx = useContext(ModalContext);
+    const resolvedId = id ?? ctx?.titleId;
+    const setLabelId = ctx?.setLabelId;
+    useEffect(() => {
+      setLabelId?.(resolvedId);
+      return () => setLabelId?.(undefined);
+    }, [resolvedId, setLabelId]);
     return (
-      <h2 ref={ref} id={id ?? ctx?.titleId} className={cx(cls.modalTitle, className)} {...rest}>
+      <h2 ref={ref} id={resolvedId} className={cx(cls.modalTitle, className)} {...rest}>
         {children}
       </h2>
     );
