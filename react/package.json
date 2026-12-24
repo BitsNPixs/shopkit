@@ -1,5 +1,5 @@
 {
-  "name": "@shopkit/react",
+  "name": "@bitsnpixs/shopkit-react",
   "version": "0.1.0",
   "description": "React parity layer for ShopKit — components that emit the exact same sk- classes and read the same design tokens, no drift.",
   "type": "module",
@@ -12,15 +12,17 @@
       "import": "./dist/index.js"
     }
   },
-  "files": ["dist/"],
+  "files": [
+    "dist/"
+  ],
   "sideEffects": false,
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "npm run build"
   },
   "peerDependencies": {
-    "react": ">=18",
-    "react-dom": ">=18"
+    "react": ">=18"
   },
   "devDependencies": {
     "typescript": "^5.6.0",
@@ -28,6 +30,26 @@
     "react": "^18.3.0",
     "react-dom": "^18.3.0"
   },
-  "keywords": ["react", "shopkit", "design-system", "ecommerce", "components", "design-tokens"],
-  "license": "MIT"
+  "keywords": [
+    "react",
+    "shopkit",
+    "design-system",
+    "ecommerce",
+    "components",
+    "design-tokens"
+  ],
+  "license": "MIT",
+  "author": "BitsNPixs",
+  "homepage": "https://github.com/BitsNPixs/shopkit/tree/main/react#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BitsNPixs/shopkit.git",
+    "directory": "react"
+  },
+  "bugs": {
+    "url": "https://github.com/BitsNPixs/shopkit/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }
