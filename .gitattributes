@@ -1,0 +1,15 @@
+# Store and check out every text file with LF, on every platform.
+# Build outputs (dist/, docs/shopkit.min.css, react/dist/) are committed and
+# CI compares them byte-for-byte, so they must not vary by checkout.
+* text=auto eol=lf
+
+# Binary assets, should any be added.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
