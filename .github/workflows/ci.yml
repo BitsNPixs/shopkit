@@ -46,6 +46,14 @@ jobs:
             exit 1
           fi
 
+      # Real-browser checks for what jsdom cannot see: theme-token cascade,
+      # RTL geometry, motion switches. Reuses the CSS built by the verify step.
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Browser tests
+        run: npx playwright test
+
       - name: Packages pack cleanly
         run: |
           npm pack --dry-run

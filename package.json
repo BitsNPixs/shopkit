@@ -57,10 +57,12 @@
     "react:typecheck": "npm --prefix react run typecheck",
     "react:test": "npm --prefix react test",
     "parity": "node scripts/parity.mjs",
+    "test:browser": "npm run build && playwright test",
     "verify": "npm run build && npm run lint && npm run size && npm run react:build && npm run react:test && npm run parity",
     "prepublishOnly": "npm run verify"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "postcss-scss": "^4.0.9",
     "sass": "^1.101.0",
     "stylelint": "^17.14.1",
