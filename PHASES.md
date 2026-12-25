@@ -144,6 +144,8 @@ Cascade layer order (later wins; all library CSS is layered so unlayered consume
       Price, Rating, Swatch, Stepper, Wishlist, ProductCard, Breadcrumb, Pagination); controlled +
       uncontrolled state where relevant. Verified by a server-render smoke test.
 - [x] `npm run verify` runs build · lint · size · react:build · react:test · parity end-to-end
+- [x] Browser tests ([`tests/browser/`](tests/browser/)) — Playwright against `dist/shopkit.css`: brand × mode
+      nesting, RTL tooltip / drawer / cart, motion switches, custom-prefix build; run in CI
 - [x] Behaviour tests ([`react/test/`](react/test/)) — Vitest + Testing Library; run by `verify` and CI
 
 ### Phase 8 — Docs site + floating customizer ✅
@@ -209,6 +211,7 @@ npm run watch     # rebuild dist/shopkit.css on change
 npm run lint      # FAIL on any physical (non-logical) property  → RTL-safe guarantee
 npm run lint:fix  # autofix logical-property violations
 npm run size      # gzip budget report (fails if min+gzip > 30 KB)
+npm run test:browser  # build, then Playwright browser tests (needs: npx playwright install chromium)
 ```
 
 `npm run build` also copies `dist/shopkit.min.css` into `docs/` (GitHub Pages serves `/docs`, so

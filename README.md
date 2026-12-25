@@ -46,6 +46,7 @@ npm install    # dart-sass + stylelint (logical-properties guard)
 npm run build  # -> dist/shopkit.css + dist/shopkit.min.css (+ a copy in docs/ for the site)
 npm run lint   # fail the build on any physical (non-logical) property → RTL-safe
 npm run size   # gzip budget report
+npm run test:browser   # Playwright (Chromium): theming, RTL, motion — first run: npx playwright install chromium
 ```
 
 ---
