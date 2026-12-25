@@ -46,7 +46,8 @@ test.describe("custom $prefix build", () => {
   test("declares the layer order first and uses only those layers", () => {
     const order = ["reset", "tokens", "base", "layout", "components", "utilities"].map((l) => `acme.${l}`);
     // The order statement must precede every layer block (allowing @charset).
-    const statement = new RegExp(`^(@charset[^;]*;\\s*)?@layer\\s+${order.join(",\\s*").replace(/\./g, "\\.")};`);
+    const names = order.map((l) => l.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join(",\\s*");
+    const statement = new RegExp(`^(@charset[^;]*;\\s*)?@layer\\s+${names};`);
     expect(css.trimStart()).toMatch(statement);
     const used = new Set([...css.matchAll(/@layer ([\w.]+) \{/g)].map((m) => m[1]));
     expect([...used].sort()).toEqual([...order].sort());
